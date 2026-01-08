@@ -1,0 +1,21 @@
+{
+    "name": "C# SQL Server Codespace",
+    "image": "mcr.microsoft.com/devcontainers/dotnet:8.0",
+    "features": {
+      "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+    },
+    "customizations": {
+      "vscode": {
+        "extensions": [
+          "ms-dotnettools.csharp",
+          "mssql.mssql"
+        ]
+      }
+    },
+    // BIẾN MÔI TRƯỜNG ĐỂ KÍCH HOẠT SQL SERVER TRONG CODE C#
+    "containerEnv": {
+      "USE_SQL_SERVER": "true"
+    },
+    // LỆNH CHẠY SQL SERVER TỰ ĐỘNG
+    "postCreateCommand": "docker run -e 'ACCEPT_EULA=Y' -e 'MSSQL_SA_PASSWORD=Password123!' -p 1433:1433 -d mcr.microsoft.com/mssql/server:2022-latest"
+  }
